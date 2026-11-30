@@ -29,3 +29,22 @@ This is a Model Derivative of Gemma. Gemma is provided under and subject to the 
 https://ai.google.dev/gemma/terms, and its use is subject to the Gemma Prohibited Use Policy at
 https://ai.google.dev/gemma/prohibited_use_policy. By using this model you agree to those Terms. This model was
 modified from the original by fine-tuning.
+
+## wepm2b-jeeves (Q4_K_M GGUF)
+
+[WePocketModel 1.0 2B](https://huggingface.co/tencent/WePocketModel1.0-2B-GGUF) by Tencent (WeChat AI), offered in
+Jeeves as an optional on-device chat model. The weights are unchanged from Tencent's `language-Q4_K_M.gguf`.
+
+**What was changed:** only the embedded chat template, replaced with the plain ChatML template in
+[`wepm2b-chat-template.jinja`](wepm2b-chat-template.jinja). The original template raises "No user query found in
+messages" when it is rendered with only a system message, which aborts llama.cpp's Jinja engine. The replacement
+renders text turns exactly as the original does: `<|im_start|>role\n…<|im_end|>`, with no thinking block.
+
+Only the language model is included. The vision encoder and the embedding and decision heads need Tencent's own
+runtime, and Jeeves does not use them.
+
+| file | size | sha256 |
+|---|---|---|
+| `wepm2b-jeeves-Q4_K_M.gguf` | 1,274,389,024 bytes | `a86133c65fbfaa993b80478e5f062115157c85c44491ef5f51db2da7b4c70dcb` |
+
+License: Apache-2.0, see [WePocketModel-LICENSE.txt](WePocketModel-LICENSE.txt). Copyright (C) 2026 Tencent.
